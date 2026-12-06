@@ -1605,6 +1605,13 @@ highest valued bit:
         1      Execute/search
 ```
 
+This suggests that :    
+- permissions for /tmp are not just 777, indeed they are 1777
+- permissions for /usr/bin/passwd are not just 755, indeed they are 4755
+- permissions for /run/lock are not just 777, indeed they are 1777
+- permissions for /run/uuidd are not just 775, indeed they are 2775 
+
+
 [A file management reading](https://computing.stat.berkeley.edu/tutorial-using-bash/file-management.html)    
 
 Recall /bin/sh is a shell.    
@@ -1630,6 +1637,51 @@ umask 022
 
 Q. Venky wishes to create all new files and directories having all permissions for user vikings and no permissions for users in the same group or others. What umask should he set? The new files should show as -rwx------, and directories as drwx------     
 A. Venky should add `umask ....` in ~/.bashrc file, where .... is replaced by the umask value. Explore if umask can grant execute permission for newly created files or any additional steps required.   
+
+----
+
+Access Control Lists (ACL)   
+
+Other than file permissions, there are Access Control Lists to manage user and group level access restrictions.    
+
+Ever noticed, a + symbol after permission string in the output of ls -lrt, that is due to ACL configuration.    
+```
+$ sudo ls -lrt /dev/ | grep "+"
+crw-rw----+  1 root video     511,     0 Nov 24 16:55 media0
+crw-rw-r--+  1 root root       10,   242 Nov 24 16:55 rfkill
+crw-rw----+  1 root kvm        10,   259 Nov 24 16:55 udmabuf
+crw-rw----+  1 root video      81,     1 Nov 24 16:55 video1
+crw-rw----+  1 root video      81,     0 Nov 24 16:55 video0
+crw-rw----+  1 root kvm        10,   232 Nov 25 13:09 kvm
+
+$ sudo ls -lRt /run/ | grep "+"
+......
+dr-xr-x---+ 2 root root 40 Nov 24 16:54 systemd-resolved.service
+drwxr-sr-x+ 2 root systemd-journal 40 Nov 24 16:54 journal
+drwxrwsr-x+ 2 tss tss 40 Nov 24 16:54 eventlog
+```
+
+Using getfacl and setfacl, Access Control Lists can be managed.    
+
+```
+$ getfacl /usr/bin/passwd
+# file: usr/bin/passwd
+# owner: root
+# group: root
+# flags: s--
+user::rwx
+group::r-x
+other::r-x
+
+$ getfacl /tmp
+# file: tmp
+# owner: root
+# group: root
+# flags: --t
+user::rwx
+group::rwx
+other::rwx
+```
 
 ----
 
