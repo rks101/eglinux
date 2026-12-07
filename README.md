@@ -1004,6 +1004,15 @@ Note: Develop a habit or best practice of never using rm -rf routinely or as a p
 `mv qtemp data` - rename qtemp to data.     
 `mv ~/Downloads/convertFile.py ~/.scripts/convertFiles.py` - move file from Downloads directory to .scripts directory.    
 
+Note: A few navigation tips on the Terminal that are helpful in typing.    
+- Ctrl+A : go to beginning (ahead) of the line
+- Ctrl+E : go to end of the line
+- Ctrl+U : clear (undo) the line
+- Ctrl+K : clear the line after the cursor
+- Ctrl+Y : bring back the line just cleared 
+- Ctrl+L : clear the screen
+- Ctrl+r : reverse search, type something to search after Ctrl+r
+
 ----
 
 ## Locating binaries    
