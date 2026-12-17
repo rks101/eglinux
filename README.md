@@ -1649,9 +1649,9 @@ A. Venky should add `umask ....` in ~/.bashrc file, where .... is replaced by th
 
 ----
 
-Access Control Lists (ACL)   
+### Access Control Lists (ACL)   
 
-Other than file permissions, there are Access Control Lists to manage user and group level access restrictions.    
+Other than standard file permissions rwx, there are Access Control Lists (ACL) to manage user and group level granular access restrictions without changing user or group permission settings.    
 
 Ever noticed, a + symbol after permission string in the output of ls -lrt, that is due to ACL configuration.    
 ```
@@ -1694,7 +1694,7 @@ other::rwx
 
 ----
 
-Let us discuss two interesting questions using ps, ls, and permissions.    
+Let us discuss a few interesting questions using ps, ls, and permissions.    
 
 Q1. If a program is owned by a root or another user, how a non-root user can run it?       Hint: setUserId() bit.     
 
